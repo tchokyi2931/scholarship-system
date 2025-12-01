@@ -24,16 +24,17 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Scholarship:</label>
-            <select name="scholarship_id" class="form-control">
-                <option value="">-- Select Scholarship --</option>
+            <label class="form-label">Scholarships:</label>
+            <select name="scholarship_ids[]" class="form-control" multiple>
                 @foreach ($scholarships as $sch)
                     <option value="{{ $sch->id }}"
-                        {{ $student->scholarship_id == $sch->id ? 'selected' : '' }}>
+                        {{ $student->scholarships->contains($sch->id) ? 'selected' : '' }}>
                         {{ $sch->name }}
                     </option>
                 @endforeach
             </select>
+
+            <small class="text-muted">Hold CTRL (Windows) or CMD (Mac) to select multiple.</small>
         </div>
 
         <button class="btn btn-primary">Update</button>

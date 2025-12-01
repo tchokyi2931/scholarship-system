@@ -1,17 +1,43 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
+@section('content')
+
+<div class="container">
+    <h2 class="mb-4 fw-bold">Dashboard</h2>
+
+    <div class="row">
+
+        <!-- Total Students -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h4 class="fw-bold text-primary">{{ $totalStudents }}</h4>
+                    <p class="text-muted mb-0">Total Students</p>
                 </div>
             </div>
         </div>
+
+        <!-- Total Scholarships -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h4 class="fw-bold text-success">{{ $totalScholarships }}</h4>
+                    <p class="text-muted mb-0">Scholarships Available</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Amount -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h4 class="fw-bold text-warning">₹ {{ number_format($totalAmount) }}</h4>
+                    <p class="text-muted mb-0">Total Scholarship Amount</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-</x-app-layout>
+</div>
+
+@endsection

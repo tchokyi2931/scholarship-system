@@ -13,7 +13,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Course</th>
-            <th>Scholarship</th>
+            <th>Scholarships</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -25,7 +25,14 @@
                 <td>{{ $student->name }}</td>
                 <td>{{ $student->email }}</td>
                 <td>{{ $student->course }}</td>
-                <td>{{ $student->scholarship->name ?? 'None' }}</td>
+
+                <td>
+                    @forelse ($student->scholarships as $sch)
+                        <span class="badge bg-info text-dark">{{ $sch->name }}</span>
+                    @empty
+                        <span class="text-muted">None</span>
+                    @endforelse
+                </td>
 
                 <td>
                     <a href="{{ route('students.edit', $student->id) }}" 

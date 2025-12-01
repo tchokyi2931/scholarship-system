@@ -23,22 +23,23 @@ class StudentController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email',
-            'course' => 'required|string',
-            'scholarship_id' => 'nullable|exists:scholarships,id',
+            'name'           => 'required|string',
+            'email'          => 'required|email',
+            'course'         => 'required|string',
+            'scholarship_ids' => 'nullable|array',
+            'scholarship_ids.*' => 'exists:scholarships,id',
         ]);
 
         // Create student
         $student = Student::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
+            'name'   => $validated['name'],
+            'email'  => $validated['email'],
             'course' => $validated['course'],
         ]);
 
-        // Attach scholarship through pivot table
-        if ($request->scholarship_id) {
-            $student->scholarships()->attach($request->scholarship_id);
+        // Attach multiple scholarships (if any)
+        if (!empty($validated['scholarship_ids'])) {
+            $student->scholarships()->attach($validated['scholarship_ids']);
         }
 
         return redirect()->route('students.index')
@@ -49,32 +50,35 @@ class StudentController extends Controller
     {
         $student = Student::with('scholarships')->findOrFail($id);
         $scholarships = Scholarship::all();
+
         return view('students.edit', compact('student', 'scholarships'));
     }
 
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email',
-            'course' => 'required|string',
-            'scholarship_id' => 'nullable|exists:scholarships,id',
+            'name'           => 'required|string',
+            'email'          => 'required|email',
+            'course'         => 'required|string',
+            'scholarship_ids' => 'nullable|array',
+            'scholarship_ids.*' => 'exists:scholarships,id',
         ]);
 
         $student = Student::findOrFail($id);
 
-        // update student main info
+        // update student info
         $student->update([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
+            'name'   => $validated['name'],
+            'email'  => $validated['email'],
             'course' => $validated['course'],
         ]);
 
-        // Sync scholarship (replace old with new)
-        if ($request->scholarship_id) {
-            $student->scholarships()->sync([$request->scholarship_id]);
+        // Sync many-to-many (replace old ones with new)
+        if (!empty($validated['scholarship_ids'])) {
+            $student->scholarships()->sync($validated['scholarship_ids']);
         } else {
-            $student->scholarships()->detach();  
+            // No scholarship selected → clear pivot
+            $student->scholarships()->detach();
         }
 
         return redirect()->route('students.index')
@@ -84,6 +88,7 @@ class StudentController extends Controller
     public function destroy($id)
     {
         $student = Student::findOrFail($id);
+
         $student->scholarships()->detach(); // clean pivot
         $student->delete();
 

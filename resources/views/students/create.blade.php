@@ -9,27 +9,29 @@
 
         <div class="mb-3">
             <label class="form-label">Name:</label>
-            <input type="text" name="name" class="form-control" required>
+            <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Email:</label>
-            <input type="email" name="email" class="form-control" required>
+            <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Course:</label>
-            <input type="text" name="course" class="form-control" required>
+            <input type="text" name="course" class="form-control" value="{{ old('course') }}" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Scholarship:</label>
-            <select name="scholarship_id" class="form-control">
-                <option value="">-- Select Scholarship --</option>
+            <label class="form-label">Scholarships:</label>
+            <select name="scholarship_ids[]" class="form-control" multiple>
                 @foreach ($scholarships as $sch)
-                    <option value="{{ $sch->id }}">{{ $sch->name }}</option>
+                    <option value="{{ $sch->id }}">
+                        {{ $sch->name }}
+                    </option>
                 @endforeach
             </select>
+            <small class="text-muted">Hold CTRL (Windows) or CMD (Mac) to select multiple.</small>
         </div>
 
         <button class="btn btn-primary">Save</button>
@@ -37,4 +39,3 @@
     </form>
 </div>
 @endsection
-
